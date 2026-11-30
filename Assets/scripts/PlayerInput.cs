@@ -29,8 +29,9 @@ public class PlayerInput : MonoBehaviour
     {
         // 4. Read the "Move" action value, which is a 2D vector        
         Vector2 move = moveAction.ReadValue<Vector2>();
-        if (move != Vector2.zero) { 
-            characterController.Move(new Vector3(move.y,0,-move.x) * Time.deltaTime * moveSpeed);
+        if (move != Vector2.zero) {
+            Vector3 displacement = transform.TransformDirection(new Vector3(0f, 0f, -move.x))* moveSpeed * Time.deltaTime;
+            characterController.Move(displacement);
         }
         if (fireAction.IsPressed())
         {

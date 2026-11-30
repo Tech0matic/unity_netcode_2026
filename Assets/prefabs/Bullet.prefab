@@ -108,7 +108,7 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -126,7 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87eb63a70f7e9ba48b473337546939dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 2000
+  speed: 1000
 --- !u!54 &8267053596032826959
 Rigidbody:
   m_ObjectHideFlags: 0
