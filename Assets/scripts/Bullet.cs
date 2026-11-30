@@ -1,6 +1,8 @@
+using System.Collections;
+using Unity.Netcode;
 using UnityEngine;
 
-public class Bullet : MonoBehaviour
+public class Bullet : NetworkBehaviour
 {
     Rigidbody rb;
     [SerializeField] float speed;
@@ -8,11 +10,13 @@ public class Bullet : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        bulletDeath();
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (!IsServer) return;
         rb.linearVelocity = gameObject.transform.forward * speed * Time.deltaTime;
     }
 
@@ -24,5 +28,11 @@ public class Bullet : MonoBehaviour
             Debug.Log("kill player");
             Destroy(gameObject);
         }
+    }
+
+    private IEnumerator bulletDeath()
+    {
+        yield return new WaitForSeconds(3f);
+        Destroy(gameObject);
     }
 }
